@@ -1,0 +1,20 @@
+.wp-block-spacer {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.wp-block-spacer.is-style-small {
+	height: max(1.5rem, 2vw) !important;
+}
+
+.wp-block-spacer.is-style-medium {
+	height: max(3rem, 4vw) !important;
+}
+
+.wp-block-spacer.is-style-large {
+	height: max(3rem, 6vw) !important;
+}
+
+.wp-block-spacer.is-style-x-large {
+	height: max(5.6rem, 10vw) !important;
+}

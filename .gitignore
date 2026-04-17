@@ -1,0 +1,37 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+coverage/
+
+# Build artifacts
+dist/
+build/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Editor
+.vscode/
+.idea/
+
+# Next.js app inside this workspace
+nextjs-site/node_modules/
+nextjs-site/.next/
+nextjs-site/out/
+nextjs-site/.vercel/
+
+# Optional mirror/cache folders
+full_mirror/
