@@ -1213,3 +1213,472 @@ header.header-white::after {
     font-size: 12px;
   }
 }
+
+/* =============================================================
+   Responsive hardening pass (mobile-first with required breakpoints)
+   ============================================================= */
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+main,
+section,
+header,
+footer {
+  width: 100%;
+  max-width: 100%;
+}
+
+.container,
+.row {
+  width: min(100%, 100%);
+  margin-inline: auto;
+}
+
+/* Typography with clamp for better scaling */
+body,
+p,
+li,
+a,
+span,
+label,
+input,
+select,
+textarea,
+button {
+  font-size: clamp(0.95rem, 3.2vw, 1.05rem);
+}
+
+h1,
+.h1 p,
+.title.h1 p {
+  font-size: clamp(1.9rem, 10.4vw, 4rem);
+  line-height: 1.05;
+}
+
+h2,
+.h2 p,
+.title.h2 p {
+  font-size: clamp(1.55rem, 8.6vw, 3.2rem);
+  line-height: 1.12;
+}
+
+h3,
+.h3 p,
+.title.h3 p {
+  font-size: clamp(1.3rem, 6.8vw, 2.35rem);
+  line-height: 1.18;
+}
+
+h4,
+.h4 p,
+.title.h4 p {
+  font-size: clamp(1.12rem, 5.2vw, 1.85rem);
+  line-height: 1.24;
+}
+
+/* Media handling */
+img,
+svg,
+video,
+canvas {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+figure,
+.img-cover,
+.card-with-image .top figure,
+.collapse-menu-image-block,
+.bg-carousel .bg {
+  overflow: hidden;
+}
+
+.img-cover img,
+.card-with-image .top figure img,
+.bg-carousel .bg img,
+.collapse-menu-image-block img {
+  object-fit: cover;
+}
+
+iframe,
+.plyr__video-embed,
+.plyr__video-wrapper,
+.video-placeholder-youtube {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* Spacing scale */
+section,
+.home-hero,
+.s-padding-top,
+.s-benefits,
+.s-new-patients,
+.s-insights,
+.s-latest-news {
+  padding-block: clamp(1.25rem, 6vw, 4.2rem) !important;
+}
+
+.content,
+.card-with-image .caption,
+.step-card,
+.news-item,
+.accordion-item {
+  padding: clamp(0.85rem, 3.2vw, 1.6rem);
+}
+
+/* Table responsiveness */
+.wp-block-table,
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+/* Form responsiveness */
+form {
+  width: 100%;
+}
+
+form .row,
+.wpcf7 form,
+.wpcf7-form,
+.wpcf7-form p {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 2.5vw, 0.95rem);
+}
+
+input,
+select,
+textarea,
+button,
+.btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Touch targets */
+header a,
+header button,
+header .btn,
+header .menu-toggle-wrap {
+  min-height: 44px;
+}
+
+/* Mobile navigation pattern */
+header .main-menu-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.45rem, 2.2vw, 1rem);
+}
+
+header .main-menu-block > div {
+  min-width: 0;
+}
+
+header .main-menu-block .logo img {
+  width: clamp(8.5rem, 33vw, 12rem);
+}
+
+header .main-menu-block .header-search {
+  display: none;
+}
+
+header .main-menu-block .menu-toggle-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header .menu-overlay {
+  display: none;
+}
+
+body.menu-open header .menu-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  width: 100%;
+  height: 100svh;
+  overflow-y: auto;
+  padding: clamp(4.8rem, 16vw, 6.8rem) clamp(0.9rem, 4vw, 1.5rem) clamp(1.5rem, 5vw, 2.5rem);
+  background: rgba(12, 20, 38, 0.95);
+}
+
+body.menu-open header .menu-overlay .menu-overlay-bg,
+body.menu-open header .menu-overlay .collapse-menu-image-block,
+body.menu-open header .menu-overlay #menu-submenu {
+  display: none !important;
+}
+
+body.menu-open header .menu-overlay .menu-outer,
+body.menu-open header .menu-overlay .menu-outer > div,
+body.menu-open header .menu-overlay #menu-header {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.25rem;
+}
+
+body.menu-open header .menu-overlay #menu-header > li {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body.menu-open header .menu-overlay #menu-header > li > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: clamp(0.75rem, 2.4vw, 1rem) 0;
+  color: #fff;
+  font-size: clamp(1rem, 3.8vw, 1.2rem);
+  line-height: 1.3;
+}
+
+body.menu-open header .menu-overlay .sub-menu {
+  width: 100%;
+  padding: 0.15rem 0 0.55rem 0.9rem;
+}
+
+body.menu-open header .menu-overlay .sub-menu li a {
+  display: block;
+  padding: 0.4rem 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(0.95rem, 3.1vw, 1.05rem);
+}
+
+/* Keep large utility widths fluid */
+.w-\[34rem\],
+.w-\[39rem\],
+.w-\[45rem\],
+.w-\[52rem\] {
+  width: min(100%, 100%);
+  max-width: 100%;
+}
+
+/* Required breakpoints */
+@media (min-width: 480px) {
+  .container {
+    padding-inline: clamp(0.9rem, 3.5vw, 1.5rem);
+  }
+
+  .home-hero .btn,
+  .btn {
+    width: auto;
+    min-width: min(100%, 10.5rem);
+  }
+
+  .home-hero .w-full.lg\:w-7\/12 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 0.9rem);
+  }
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: clamp(1rem, 1.45vw, 1.08rem);
+  }
+
+  /* Tablet and above: full horizontal navigation */
+  header .main-menu-block .header-search {
+    display: flex;
+  }
+
+  header .main-menu-block .menu-toggle-wrap {
+    display: none;
+  }
+
+  header .menu-overlay {
+    display: block;
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    overflow: visible;
+  }
+
+  header .menu-overlay .menu-overlay-bg,
+  header .menu-overlay .collapse-menu-image-block,
+  header .menu-overlay #menu-submenu {
+    display: none !important;
+  }
+
+  header .menu-overlay .menu-outer,
+  header .menu-overlay .menu-outer > div {
+    display: block !important;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  header .menu-overlay #menu-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.35rem, 1.2vw, 0.95rem);
+    padding: clamp(0.35rem, 1vw, 0.8rem) 0 clamp(0.7rem, 1.4vw, 1rem);
+  }
+
+  header .menu-overlay #menu-header > li {
+    position: relative;
+    border: 0;
+  }
+
+  header .menu-overlay #menu-header > li > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-size: clamp(0.82rem, 1.2vw, 0.95rem);
+    color: #f5f9ff;
+    background: rgba(255, 255, 255, 0.08);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  header .menu-overlay #menu-header > li > a:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  header .menu-overlay #menu-header > li > .sub-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.3rem);
+    left: 0;
+    min-width: min(70vw, 17rem);
+    padding: 0.55rem;
+    border-radius: 0.8rem;
+    background: rgba(18, 28, 52, 0.96);
+    box-shadow: 0 0.8rem 1.8rem rgba(9, 14, 28, 0.3);
+    z-index: 30;
+  }
+
+  header .menu-overlay #menu-header > li:hover > .sub-menu,
+  header .menu-overlay #menu-header > li:focus-within > .sub-menu {
+    display: block;
+  }
+
+  header .menu-overlay #menu-header > li > .sub-menu a {
+    display: block;
+    padding: 0.45rem 0.55rem;
+    color: #f3f7ff;
+    font-size: clamp(0.82rem, 1.1vw, 0.93rem);
+    border-radius: 0.45rem;
+  }
+
+  header .menu-overlay #menu-header > li > .sub-menu a:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  table {
+    display: table;
+    overflow: visible;
+  }
+
+  .wpcf7 form,
+  .wpcf7-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .wpcf7 form p:last-child,
+  .wpcf7-form p:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: min(100%, 90rem);
+    padding-inline: clamp(1.2rem, 2.2vw, 2.1rem);
+  }
+
+  .home-hero .row,
+  .s-insights .row,
+  .s-new-patients .row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: clamp(0.9rem, 2vw, 2rem);
+  }
+
+  .cards-carousel .swiper-wrapper,
+  .news-items,
+  .brands-carousel .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.8vw, 1.6rem);
+  }
+
+  section,
+  .home-hero {
+    padding-block: clamp(2.4rem, 5.4vw, 6rem) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: min(100%, 100rem);
+  }
+
+  .cards-carousel .swiper-wrapper,
+  .news-items {
+    gap: clamp(1.1rem, 1.6vw, 1.8rem);
+  }
+
+  .home-hero .title p {
+    font-size: clamp(3.2rem, 5.2vw, 6rem);
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: min(100%, 112rem);
+  }
+
+  body,
+  p,
+  li,
+  a,
+  span,
+  label,
+  input,
+  select,
+  textarea,
+  button {
+    font-size: clamp(1rem, 1vw, 1.12rem);
+  }
+
+  section,
+  .home-hero {
+    padding-block: clamp(2.8rem, 4.3vw, 6.4rem) !important;
+  }
+}
